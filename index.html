@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KERALA TEA HOUSE | Estate to Cup</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600&family=Inter:wght@400;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script type="module" src="https://cdn.shopify.com/storefront/web-components.js"></script>
+
+    <style>
+        :root {
+            --color-black: #0a0c0b;
+            --color-charcoal: #1a1d1b;
+            --color-leaf-green: #2d5a27;
+            --color-gold: #c5a059;
+            --color-accent-gold: #f4d03f;
+            --color-white: #ffffff;
+            --color-silver: #a0a0a0;
+
+            --font-display: 'Teko', sans-serif; 
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --glow-gold: 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-sizing: border-box;
+            background: rgba(10, 12, 11, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--color-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-gold);
+        }
+
+        .cart-btn {
+            background: none; 
+            border: 1px solid var(--color-gold); 
+            padding: 10px 24px; 
+            color: var(--color-gold); 
+            font-family: var(--font-mono); 
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        /* Hero Carousel */
+        .hero-carousel {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .carousel-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) contrast(1.1);
+            z-index: 0;
+        }
+
+        .carousel-content-split {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 120px 80px 80px 80px;
+            box-sizing: border-box;
+        }
+
+        .hero-top-left {
+            align-self: flex-start;
+        }
+
+        .hero-bottom-right {
+            align-self: flex-end;
+            max-width: 400px;
+            text-align: right;
+            background: rgba(10, 12, 11, 0.4);
+            padding: 40px;
+            border-left: 2px solid var(--color-gold);
+            backdrop-filter: blur(8px);
+        }
+
+        .carousel-label {
+            font-family: var(--font-mono);
+            color: var(--color-gold);
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .carousel-headline {
+            font-family: var(--font-display);
+            font-size: 120px;
+            line-height: 0.9;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+            color: var(--color-white);
+        }
+
+        .carousel-tagline {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--color-gold);
+            margin: 0 0 16px 0;
+            font-family: var(--font-display);
+            letter-spacing: 2px;
+        }
+
+        .carousel-description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 32px 0;
+            color: #ddd;
+        }
+
+        .carousel-price {
+            margin-bottom: 32px;
+        }
+
+        .price-amount {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            color: var(--color-white);
+            font-weight: 700;
+        }
+
+        .price-unit {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-gold);
+            margin-left: 8px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--color-gold);
+            color: var(--color-black);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-white);
+            box-shadow: var(--glow-gold);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 12, 11, 0.5);
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 20;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-nav:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .carousel-nav--prev { left: 40px; }
+        .carousel-nav--next { right: 40px; }
+
+        /* Products Section */
+        .products-section {
+            padding: 120px 40px;
+            background: var(--color-black);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 40px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            color: var(--color-gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-headline {
+            font-family: var(--font-display);
+            font-size: 80px;
+            margin: 0;
+            line-height: 1;
+            color: var(--color-white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--color-charcoal);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .product-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .product-card__image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff; 
+        }
+
+        .product-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-card__image {
+            transform: scale(1.05);
+        }
+
+        .product-card__content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .product-card__title {
+            font-family: var(--font-display);
+            font-size: 32px;
+            line-height: 1;
+            color: var(--color-white);
+        }
+
+        .product-card__price {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--color-gold);
+        }
+
+        .product-card__view-button {
+            background: none;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            border-radius: 8px;
+        }
+
+        .product-card__view-button:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        /* Footer */
+        .big-footer {
+            padding: 160px 40px 80px 40px;
+            background: var(--color-charcoal);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .footer-brand-title {
+            font-family: var(--font-display);
+            font-size: 15vw;
+            line-height: 0.8;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(197, 160, 89, 0.2);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <shopify-store store-domain="https://ev4n7h-em.myshopify.com" public-access-token="e8250df7f24bcffbdc8c03822ae8b815" country="IN" language="en"></shopify-store>
+        
+    <nav class="nav-container">
+            <a href="index.html" class="logo">KERALA TEA HOUSE</a>
+            <div class="nav-links">
+                <a href="#products" class="nav-link">Our Blends</a>
+                <a href="#" class="nav-link">The Estate</a>
+                <a href="#" class="nav-link">Process</a>
+            </div>
+            <button class="cart-btn" onclick="document.getElementById('main-cart').showModal()">CART</button>
+        </nav>
+
+        <section class="hero-carousel">
+            <div class="carousel-container" id="carousel-track">
+                
+                <!-- Slide 1: Regular Tea -->
+                <div class="carousel-slide active">
+                    <video class="carousel-video" autoplay loop muted playsinline src="Regular_Video.mp4"></video>
+                    <div class="carousel-content-split">
+                        <div class="hero-top-left">
+                            <div class="carousel-label">ESTATE SELECTION</div>
+                            <h1 class="carousel-headline">REGULAR<br>STRONG</h1>
+                        </div>
+                        <div class="hero-bottom-right">
+                            <p class="carousel-tagline">Daily Morning Ritual</p>
+                            <p class="carousel-description">The authentic taste of Kerala's high-range estates. Bold, brisk, and perfectly balanced.</p>
+                            <shopify-context type="product" handle="regular-tea">
+                                <template>
+                                    <div class="carousel-price">
+                                        <span class="price-amount"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
+                                    </div>
+                                    <div class="carousel-cta">
+                                        <button class="btn-primary" onclick="getElementById('main-cart').addLine(event).showModal();">ADD TO BASKET</button>
+                                    </div>
+                                </template>
+                            </shopify-context>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Masala Tea -->
+                <div class="carousel-slide">
+                    <video class="carousel-video" autoplay loop muted playsinline src="Masala_Video.mp4"></video>
+                    <div class="carousel-content-split">
+                        <div class="hero-top-left">
+                            <div class="carousel-label">SPICE INFUSION</div>
+                            <h1 class="carousel-headline">MASALA<br>TEA</h1>
+                        </div>
+                        <div class="hero-bottom-right">
+                            <p class="carousel-tagline">Signature Spice Blend</p>
+                            <p class="carousel-description">Infused with hand-crushed cinnamon, cloves, and star anise for a warming experience.</p>
+                            <shopify-context type="product" handle="masala-tea">
+                                <template>
+                                    <div class="carousel-price">
+                                        <span class="price-amount"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
+                                    </div>
+                                    <div class="carousel-cta">
+                                        <button class="btn-primary" onclick="getElementById('main-cart').addLine(event).showModal();">ADD TO BASKET</button>
+                                    </div>
+                                </template>
+                            </shopify-context>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Cardamom Tea -->
+                <div class="carousel-slide">
+                    <video class="carousel-video" autoplay loop muted playsinline src="Cardoman_Video.mp4"></video>
+                    <div class="carousel-content-split">
+                        <div class="hero-top-left">
+                            <div class="carousel-label">HERBAL INFUSION</div>
+                            <h1 class="carousel-headline">CARDAMOM<br>PEAK</h1>
+                        </div>
+                        <div class="hero-bottom-right">
+                            <p class="carousel-tagline">Premium Green Pods</p>
+                            <p class="carousel-description">Sourced from the hills of Idukki, providing a fragrant and refreshing floral note.</p>
+                            <shopify-context type="product" handle="cardamom">
+                                <template>
+                                    <div class="carousel-price">
+                                        <span class="price-amount"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
+                                    </div>
+                                    <div class="carousel-cta">
+                                        <button class="btn-primary" onclick="getElementById('main-cart').addLine(event).showModal();">ADD TO BASKET</button>
+                                    </div>
+                                </template>
+                            </shopify-context>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-nav carousel-nav--prev" onclick="prevSlide()">&larr;</button>
+            <button class="carousel-nav carousel-nav--next" onclick="nextSlide()">&rarr;</button>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <div class="section-label">// COLLECTION_2026</div>
+                        <h2 class="section-headline">THE TEA MENU</h2>
+                    </div>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Dynamic Product List using Shopify list-context -->
+                    <shopify-list-context type="product" query="products" first="5">
+                        <template>
+                            <div class="product-card">
+                                <div class="product-card__image-container">
+                                    <shopify-media width="400" height="400" layout="constrained" class="product-card__image" query="product.selectedOrFirstAvailableVariant.image"></shopify-media>
+                                </div>
+                                <div class="product-card__content">
+                                    <div class="product-card__title" style="min-height: 80px;"><shopify-data query="product.title"></shopify-data></div>
+                                    <div class="product-card__price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                    <button class="product-card__view-button" onclick="document.getElementById('product-modal').showModal(); document.getElementById('product-modal-context').update(event);">
+                                        VIEW PRODUCT
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </shopify-list-context>
+                </div>
+            </div>
+        </section>
+
+        <footer class="big-footer">
+            <div class="footer-brand-title">KERALA TEA HOUSE</div>
+        </footer>
+
+        <!-- Shopify Cart Component -->
+        <shopify-cart id="main-cart"></shopify-cart>
+
+        <!-- Product Details Modal -->
+        <dialog id="product-modal" style="padding: 0; border: none; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); background: transparent; max-width: 900px; width: 90%;">
+            <shopify-context id="product-modal-context" type="product" wait-for-update>
+                <template>
+                    <div style="background: var(--color-white); border-radius: 12px; overflow: hidden; position: relative;">
+                        <!-- Close Button -->
+                        <button onclick="document.getElementById('product-modal').close();" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; z-index: 10;">&#10005;</button>
+                        
+                        <div style="display: flex; flex-wrap: wrap;">
+                            <div style="flex: 1 1 400px; padding: 40px; background: #f8f8f8; display: flex; align-items: center; justify-content: center;">
+                                <shopify-media width="400" height="400" query="product.selectedOrFirstAvailableVariant.image" style="border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);"></shopify-media>
+                            </div>
+                            <div style="flex: 1 1 300px; padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+                                <div>
+                                    <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-silver); letter-spacing: 2px; text-transform: uppercase;"><shopify-data query="product.vendor"></shopify-data></div>
+                                    <h2 style="font-family: var(--font-display); font-size: 48px; color: var(--color-black); margin: 0; line-height: 1;"><shopify-data query="product.title"></shopify-data></h2>
+                                    <div style="font-family: var(--font-mono); font-size: 24px; color: var(--color-gold); font-weight: 700; margin-top: 10px;"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                </div>
+                                
+                                <shopify-variant-selector></shopify-variant-selector>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                                    <button class="btn-primary" onclick="getElementById('main-cart').addLine(event).showModal();" shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale" style="width: 100%;">
+                                        ADD TO CART
+                                    </button>
+                                    <button class="btn-primary" onclick="document.querySelector('shopify-store').buyNow(event)" shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale" style="background: var(--color-black); color: var(--color-white); width: 100%;">
+                                        BUY NOW
+                                    </button>
+                                </div>
+                                
+                                <div style="font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--color-charcoal); margin-top: 20px;">
+                                    <shopify-data query="product.descriptionHtml"></shopify-data>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </shopify-context>
+        </dialog>
+
+    <script>
+        // Smooth Scrolling setup
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Simple Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                    // Reset video playback
+                    const video = slide.querySelector('video');
+                    if(video) {
+                        video.currentTime = 0;
+                        video.play();
+                    }
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    </script>
+</body>
+</html>
